@@ -1,0 +1,76 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.frame {
+  display: flex;
+  flex-direction: row;
+  background-color: #c8922a;
+  border: 4px solid #8b5e1a;
+  border-radius: 8px;
+  padding: 12px 8px;
+  gap: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.digitLabels {
+  display: flex;
+  flex-direction: row;
+  gap: 0;
+}
+
+.digitLabel {
+  width: 56px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.valueDisplay {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.valueLabel {
+  font-weight: 400;
+  color: #666;
+}
+
+.value {
+  font-size: 1.5rem;
+  color: #e86c3a;
+}
+
+.resetArea {
+  margin-top: 4px;
+}
+
+.resetButton {
+  padding: 0.5rem 1.25rem;
+  background-color: #f0ebe3;
+  border: 1px solid #d4c9b8;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #555;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.resetButton:hover {
+  background-color: #e5dfd5;
+}
+
+@media (max-width: 480px) {
+  .frame {
+    padding: 8px 4px;
+  }
+
+  .digitLabel {
+    width: 48px;
+    font-size: 0.65rem;
+  }
+}

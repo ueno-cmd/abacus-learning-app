@@ -1,0 +1,45 @@
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 6px;
+  position: relative;
+}
+
+.column::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background-color: #8b5e2a;
+  transform: translateX(-50%);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.heavenArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 4px;
+}
+
+.beam {
+  width: 100%;
+  height: 6px;
+  background-color: #5c3a1a;
+  border-radius: 3px;
+  position: relative;
+  z-index: 1;
+}
+
+.earthArea {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-top: 4px;
+}
