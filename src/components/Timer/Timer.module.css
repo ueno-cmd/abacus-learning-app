@@ -1,0 +1,54 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.display {
+  background-color: #1a1a1a;
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 24px;
+  min-width: 200px;
+  text-align: center;
+}
+
+.time {
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+}
+
+.finished {
+  color: #ff6b6b;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .finished {
+    animation: none;
+    color: #ff6b6b;
+  }
+}
+
+.alert {
+  background-color: #fff3cd;
+  border: 2px solid #e86c3a;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
