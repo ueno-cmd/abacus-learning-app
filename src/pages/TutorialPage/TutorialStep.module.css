@@ -1,0 +1,38 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+}
+
+.progress {
+  font-size: 0.875rem;
+  color: #888;
+  align-self: flex-end;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.description {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.75;
+  text-align: center;
+  max-width: 480px;
+}
+
+.abacusArea {
+  margin: 0.5rem 0;
+}
+
+.navigation {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
