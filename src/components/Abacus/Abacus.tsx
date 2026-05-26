@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import type { AbacusSnapshot } from '../../types/abacus';
 import { useAbacus } from '../../hooks/useAbacus';
 import { Column } from './Column';
@@ -13,15 +13,23 @@ export function Abacus({ animationStep = null, onChange }: AbacusProps) {
   const { state, value, toggleHeavenBead, toggleEarthBead, resetAbacus, applySnapshot } =
     useAbacus();
 
+  // animationStep が null/undefined のときはリセットする
   useEffect(() => {
     if (animationStep) {
       applySnapshot(animationStep);
+    } else {
+      resetAbacus();
     }
-  }, [animationStep, applySnapshot]);
+  }, [animationStep, applySnapshot, resetAbacus]);
 
+  // onChange を ref に退避して依存配列から除外し、無限ループを防止する
+  const onChangeRef = useRef(onChange);
   useEffect(() => {
-    onChange?.(value);
-  }, [value, onChange]);
+    onChangeRef.current = onChange;
+  });
+  useEffect(() => {
+    onChangeRef.current?.(value);
+  }, [value]);
 
   const digitLabels = ['一', '十', '百', '千', '万'];
 
