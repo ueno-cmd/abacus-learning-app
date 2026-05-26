@@ -85,10 +85,7 @@ export function useTimer() {
 
   // isRunning が true の間、1秒ごとに TICK を送る
   useEffect(() => {
-    if (!state.isRunning) {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      return;
-    }
+    if (!state.isRunning) return;
     intervalRef.current = setInterval(() => {
       dispatch({ type: 'TICK', now: Date.now() });
     }, 1000);
