@@ -18,6 +18,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    animation: none;
+  }
+}
+
 .header {
   display: flex;
   align-items: center;

@@ -14,6 +14,11 @@
   }
 }
 
+.bead:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
 /* 天珠：朱漆 */
 .heaven {
   background: radial-gradient(circle at 32% 30%, #e85545, #c0392b 50%, #8b1a1a);

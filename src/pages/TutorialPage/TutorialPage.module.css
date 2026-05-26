@@ -89,6 +89,11 @@
   transform: translateY(-2px);
 }
 
+.chapterCard:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
 .chapterLabel {
   font-family: var(--font-mincho);
   font-size: 1.125rem;
@@ -109,5 +114,11 @@
 @media (max-width: 600px) {
   .chapterList {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper {
+    animation: none;
   }
 }

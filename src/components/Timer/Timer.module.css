@@ -27,10 +27,10 @@
   transition: color 0.3s ease;
 }
 
-/* タイマー終了：朱色パルス */
+/* タイマー終了：朱色パルス（コントラスト比確保のため #e05a4a を使用） */
 .finished {
-  color: var(--color-vermilion);
-  text-shadow: 0 0 20px rgba(192, 57, 43, 0.5);
+  color: #e05a4a;
+  text-shadow: 0 0 20px rgba(224, 90, 74, 0.5);
   animation: vermilionPulse 1s ease-in-out infinite alternate;
 }
 
@@ -42,19 +42,20 @@
 @media (prefers-reduced-motion: reduce) {
   .finished {
     animation: none;
+    opacity: 1;
   }
 }
 
-/* 時間切れアラート */
+/* 時間切れアラート（コントラスト比確保のため #e05a4a を使用） */
 .alert {
-  background-color: rgba(192, 57, 43, 0.15);
-  border: 1px solid var(--color-vermilion);
+  background-color: rgba(224, 90, 74, 0.12);
+  border: 1px solid #e05a4a;
   border-radius: 4px;
   padding: 12px 24px;
   font-family: var(--font-mincho);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-vermilion);
+  color: #e05a4a;
   letter-spacing: 0.1em;
 }
 
