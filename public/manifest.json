@@ -1,0 +1,18 @@
+{
+  "name": "そろばん学習アプリ",
+  "short_name": "そろばん",
+  "description": "小学生向けそろばん学習Webアプリ。チュートリアル・自由練習・タイマー練習の3モード対応。",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#fafaf7",
+  "theme_color": "#c8922a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
