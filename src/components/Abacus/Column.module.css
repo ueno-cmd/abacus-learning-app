@@ -7,16 +7,17 @@
   position: relative;
 }
 
+/* 縦軸：金色の細棒 */
 .column::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 4px;
-  background-color: #8b5e2a;
+  width: 3px;
+  background: linear-gradient(180deg, #a07830, #c9a84c, #a07830);
   transform: translateX(-50%);
-  z-index: -1;
+  z-index: 0;
   border-radius: 2px;
 }
 
@@ -25,15 +26,19 @@
   flex-direction: column;
   align-items: center;
   padding-bottom: 4px;
-}
-
-.beam {
-  width: 100%;
-  height: 6px;
-  background-color: #5c3a1a;
-  border-radius: 3px;
   position: relative;
   z-index: 1;
+}
+
+/* 梁：金色の横棒 */
+.beam {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #8b6020, var(--color-gold), #8b6020);
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.4);
 }
 
 .earthArea {
@@ -42,4 +47,6 @@
   align-items: center;
   gap: 4px;
   padding-top: 4px;
+  position: relative;
+  z-index: 1;
 }
