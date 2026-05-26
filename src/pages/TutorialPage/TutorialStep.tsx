@@ -20,6 +20,13 @@ export function TutorialStep({
 }: TutorialStepProps) {
   return (
     <div className={styles.wrapper}>
+      {/* 金色進捗バー */}
+      <div className={styles.progressBar}>
+        <div
+          className={styles.progressFill}
+          style={{ width: `${((stepIndex + 1) / totalSteps) * 100}%` }}
+        />
+      </div>
       <div className={styles.progress}>
         {stepIndex + 1} / {totalSteps}
       </div>
