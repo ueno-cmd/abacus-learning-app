@@ -1,4 +1,4 @@
-// localStorage の抽象化（将来の学習履歴機能向け）
+// 将来の学習履歴機能で使用予定。コンポーネント内で直接 localStorage を操作しないこと
 export function getStorageItem<T>(key: string): T | null {
   try {
     const item = localStorage.getItem(key);
