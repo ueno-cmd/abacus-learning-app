@@ -2,19 +2,36 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
-  gap: 1.5rem;
+  padding: 1.5rem;
+  gap: 2rem;
+  animation: pageEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .header {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border-gold);
 }
 
 .title {
+  font-family: var(--font-mincho);
   font-size: 1.5rem;
   font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
 }
 
 .main {
@@ -26,5 +43,6 @@
 
 .description {
   font-size: 0.9rem;
-  color: #666;
+  color: var(--color-muted);
+  letter-spacing: 0.05em;
 }

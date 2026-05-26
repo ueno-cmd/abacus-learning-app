@@ -2,66 +2,112 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  padding: 1rem;
+  padding: 1.5rem;
   gap: 1.5rem;
+  animation: pageEnter 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .header {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border-gold);
 }
 
 .title {
+  font-family: var(--font-mincho);
   font-size: 1.5rem;
   font-weight: 700;
+  color: var(--color-gold);
+  letter-spacing: 0.1em;
 }
 
 .chapterList {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
   padding: 1rem;
+  max-width: 640px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 .lead {
+  grid-column: 1 / -1;
+  font-family: var(--font-mincho);
   font-size: 1rem;
-  color: #666;
-  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+  text-align: center;
+  letter-spacing: 0.08em;
 }
 
 .chapterCard {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 360px;
-  padding: 1rem 1.5rem;
-  background-color: #fff;
-  border: 2px solid #e8e0d0;
-  border-radius: 0.75rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-gold);
+  border-radius: 4px;
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
   min-height: 44px;
 }
 
+.chapterCard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 0;
+  background-color: var(--color-vermilion);
+  transition: height 0.2s ease;
+}
+
+.chapterCard:hover::before {
+  height: 100%;
+}
+
 .chapterCard:hover {
-  border-color: #e86c3a;
+  border-color: var(--color-gold);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.15);
   transform: translateY(-2px);
 }
 
 .chapterLabel {
+  font-family: var(--font-mincho);
   font-size: 1.125rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--color-gold);
 }
 
 .chapterCount {
   font-size: 0.8rem;
-  color: #888;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
 }
 
 .stepArea {
   flex: 1;
+}
+
+@media (max-width: 600px) {
+  .chapterList {
+    grid-template-columns: 1fr;
+  }
 }
