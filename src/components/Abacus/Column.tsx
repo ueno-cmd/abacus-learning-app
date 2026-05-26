@@ -10,6 +10,9 @@ interface ColumnProps {
   onToggleEarthBead: (columnIndex: number, beadIndex: number) => void;
 }
 
+// 桁名称（index 0 = 一の位）
+const DIGIT_NAMES = ['一', '十', '百', '千', '万'] as const;
+
 export function Column({
   columnState,
   columnIndex,
@@ -18,6 +21,7 @@ export function Column({
   onToggleEarthBead,
 }: ColumnProps) {
   const targetColumn = targetSnapshot?.[columnIndex] ?? null;
+  const digitName = DIGIT_NAMES[columnIndex] ?? `${columnIndex + 1}`;
 
   const isHeavenHighlighted =
     targetColumn !== null &&
@@ -31,6 +35,7 @@ export function Column({
           isActive={columnState.heavenBead.isActive}
           isHighlighted={isHeavenHighlighted}
           onClick={() => onToggleHeavenBead(columnIndex)}
+          label={`${digitName}の位 天珠`}
         />
       </div>
 
@@ -48,6 +53,7 @@ export function Column({
               isActive={bead.isActive}
               isHighlighted={isEarthHighlighted}
               onClick={() => onToggleEarthBead(columnIndex, beadIndex)}
+              label={`${digitName}の位 地珠${beadIndex + 1}番目`}
             />
           );
         })}
