@@ -17,6 +17,7 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
+      type="button"
       className={[
         styles.button,
         styles[variant],
