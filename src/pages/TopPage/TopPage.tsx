@@ -31,7 +31,7 @@ export function TopPage({ onSelectMode }: TopPageProps) {
     <div className={styles.wrapper}>
       <header className={styles.header}>
         <h1 className={styles.title}>そろばん練習</h1>
-        <p className={styles.subtitle}>モードを選んでね</p>
+        <p className={styles.subtitle}>珠を動かして、算術を学ぼう</p>
       </header>
       <main className={styles.modeList}>
         {modes.map(({ mode, label, description, emoji }) => (
