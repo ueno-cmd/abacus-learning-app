@@ -22,14 +22,20 @@ export function useAbacus() {
     });
   }, []);
 
-  // 一珠（地珠）のON/OFFを切り替える
+  // 一珠（地珠）の連動トグル：梁に近い珠から順に押し上げ・離す
   const toggleEarthBead = useCallback((columnIndex: number, beadIndex: number) => {
     setState((prev) => {
       const next = prev.map((col, i) => {
         if (i !== columnIndex) return col;
+        const clickedBead = col.earthBeads[beadIndex];
         const newEarthBeads = col.earthBeads.map((bead, j) => {
-          if (j !== beadIndex) return bead;
-          return { isActive: !bead.isActive };
+          if (!clickedBead.isActive) {
+            // 押し上げ：index 0〜beadIndex をすべてON
+            return { isActive: j <= beadIndex };
+          } else {
+            // 押し下げ：index beadIndex〜3 をすべてOFF
+            return { isActive: j < beadIndex };
+          }
         }) as typeof col.earthBeads;
         return { ...col, earthBeads: newEarthBeads };
       }) as AbacusState;

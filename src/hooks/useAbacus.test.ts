@@ -63,4 +63,47 @@ describe('useAbacus', () => {
     });
     expect(result.current.value).toBe(7);
   });
+
+  it('toggleEarthBead で index 2 をONにすると index 0〜2 が全てONになる', () => {
+    const { result } = renderHook(() => useAbacus());
+    act(() => {
+      result.current.toggleEarthBead(0, 2);
+    });
+    // index 0,1,2 がON → 値3
+    expect(result.current.value).toBe(3);
+    const col = result.current.state[0];
+    expect(col.earthBeads[0].isActive).toBe(true);
+    expect(col.earthBeads[1].isActive).toBe(true);
+    expect(col.earthBeads[2].isActive).toBe(true);
+    expect(col.earthBeads[3].isActive).toBe(false);
+  });
+
+  it('toggleEarthBead でON状態の index 1 をクリックすると index 1〜3 がOFFになる', () => {
+    const { result } = renderHook(() => useAbacus());
+    // まず index 2 まで上げて値3にする
+    act(() => {
+      result.current.toggleEarthBead(0, 2);
+    });
+    // index 1 をクリック（active → OFF方向）
+    act(() => {
+      result.current.toggleEarthBead(0, 1);
+    });
+    // index 0 のみON → 値1
+    expect(result.current.value).toBe(1);
+    const col = result.current.state[0];
+    expect(col.earthBeads[0].isActive).toBe(true);
+    expect(col.earthBeads[1].isActive).toBe(false);
+    expect(col.earthBeads[2].isActive).toBe(false);
+    expect(col.earthBeads[3].isActive).toBe(false);
+  });
+
+  it('toggleEarthBead で index 0 をONにすると値が1になる（既存テストと連動ロジックの整合）', () => {
+    const { result } = renderHook(() => useAbacus());
+    act(() => {
+      result.current.toggleEarthBead(0, 0);
+    });
+    expect(result.current.value).toBe(1);
+    expect(result.current.state[0].earthBeads[0].isActive).toBe(true);
+    expect(result.current.state[0].earthBeads[1].isActive).toBe(false);
+  });
 });
