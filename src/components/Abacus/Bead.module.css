@@ -3,8 +3,9 @@
   height: 44px;
   border-radius: 50%;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
   position: relative;
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -13,41 +14,80 @@
   }
 }
 
+/* 天珠：朱漆 */
 .heaven {
-  background: radial-gradient(circle at 35% 35%, #f5c842, #d4962a);
-  border: 2px solid #b87a1a;
+  background: radial-gradient(circle at 32% 30%, #e85545, #c0392b 50%, #8b1a1a);
+  border: 2px solid #6a1010;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 120, 100, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4);
 }
 
+/* 地珠：黒漆・金縁 */
 .earth {
-  background: radial-gradient(circle at 35% 35%, #6ba3e8, #3a6fbd);
-  border: 2px solid #2a559a;
+  background: radial-gradient(circle at 32% 30%, #5a3520, #3a2010 50%, #1a0a00);
+  border: 2px solid #c9a84c;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 200, 100, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5);
 }
 
+/* アクティブ状態（梁に寄っている） */
 .active {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 200, 100, 0.15),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.5),
+    0 3px 10px rgba(0, 0, 0, 0.4);
 }
 
+.heaven.active {
+  box-shadow:
+    inset 0 2px 4px rgba(255, 120, 100, 0.4),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+    0 3px 10px rgba(192, 57, 43, 0.3);
+}
+
+/* 非アクティブ状態（梁から離れている） */
 .inactive {
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
+/* クリック時バウンス */
+.bead:active {
+  transform: scale(1.15);
+}
+
+/* チュートリアルハイライト：金色グロー */
 .highlighted {
-  box-shadow: 0 0 12px 4px rgba(255, 200, 0, 0.8);
-  animation: pulse 0.8s ease-in-out infinite alternate;
+  box-shadow:
+    0 0 14px 5px rgba(201, 168, 76, 0.8),
+    inset 0 2px 4px rgba(255, 200, 100, 0.3);
+  animation: goldPulse 0.8s ease-in-out infinite alternate;
 }
 
-@keyframes pulse {
+@keyframes goldPulse {
   from {
-    box-shadow: 0 0 8px 2px rgba(255, 200, 0, 0.6);
+    box-shadow:
+      0 0 8px 3px rgba(201, 168, 76, 0.6),
+      inset 0 2px 4px rgba(255, 200, 100, 0.2);
   }
   to {
-    box-shadow: 0 0 16px 6px rgba(255, 200, 0, 1);
+    box-shadow:
+      0 0 20px 8px rgba(201, 168, 76, 1),
+      inset 0 2px 4px rgba(255, 200, 100, 0.4);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .highlighted {
     animation: none;
-    outline: 3px solid #ffc800;
+    outline: 3px solid var(--color-gold);
+  }
+}
+
+@media (max-width: 480px) {
+  .bead {
+    width: 40px;
+    height: 40px;
   }
 }
