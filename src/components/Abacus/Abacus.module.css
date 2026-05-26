@@ -23,7 +23,7 @@
 }
 
 .digitLabel {
-  width: 56px;
+  width: var(--bead-width);
   text-align: center;
   font-size: 0.75rem;
   color: #666;
@@ -70,7 +70,7 @@
   }
 
   .digitLabel {
-    width: 48px;
+    width: var(--bead-width-sm);
     font-size: 0.65rem;
   }
 }

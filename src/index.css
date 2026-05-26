@@ -25,3 +25,9 @@ button {
 input {
   font-family: inherit;
 }
+
+:root {
+  --bead-width: 56px;
+  --bead-width-sm: 48px;
+  --column-gap: 4px;
+}
