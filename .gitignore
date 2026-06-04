@@ -25,3 +25,11 @@ dist-ssr
 
 # Claude Code
 .claude/
+
+# AI作業ファイル
+CLAUDE.md
+docs/superpowers/
+
+# 内部ドキュメント（実装ログ・レビュー記録）
+docs/implementations/
+docs/reviews/
